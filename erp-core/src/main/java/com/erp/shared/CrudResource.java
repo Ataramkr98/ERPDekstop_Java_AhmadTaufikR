@@ -63,7 +63,7 @@ public abstract class CrudResource<T extends BaseEntity> {
     AuditService audit;
     @Inject ReferenceValidation references;
 
-    // ------------------------------------------------------- contract to fill
+    // Contract to fill
 
     protected abstract Class<T> entityType();
 
@@ -91,7 +91,7 @@ public abstract class CrudResource<T extends BaseEntity> {
     protected void beforeDelete(T entity) {
     }
 
-    // ---------------------------------------------------------------- queries
+    // Queries
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
@@ -126,7 +126,7 @@ public abstract class CrudResource<T extends BaseEntity> {
         return owned(id);
     }
 
-    // ------------------------------------------------------------------ write
+    // Write
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
@@ -199,7 +199,7 @@ public abstract class CrudResource<T extends BaseEntity> {
         return Response.noContent().build();
     }
 
-    // ------------------------------------------------------- metadata + files
+    // Metadata + files
 
     /**
      * Field descriptor the UI builds its grid and form from, so adding an entity
@@ -358,7 +358,7 @@ public abstract class CrudResource<T extends BaseEntity> {
         }
         return Map.of("created", pending.size(), "errors", List.of());
     }
-    // ---------------------------------------------------------------- helpers
+    // Helpers
 
     protected Long companyIdOrNull() {
         if (!tenantScoped()) return null;

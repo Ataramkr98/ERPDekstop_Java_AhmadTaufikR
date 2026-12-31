@@ -17,7 +17,9 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        DesktopEnvironment.configure();
+        if (!DesktopApp.hosted()) {
+            DesktopEnvironment.configure();
+        }
         Application.launch(DesktopApp.class, args);
     }
 }

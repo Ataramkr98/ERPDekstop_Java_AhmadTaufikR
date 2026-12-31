@@ -1,6 +1,9 @@
 package com.erp.platform;
 
 import java.security.SecureRandom;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.HashSet;
 import java.util.List;
@@ -17,6 +20,8 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.HeaderParam;
+import jakarta.persistence.EntityManager;
 import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -77,6 +82,9 @@ public class DemoResource {
     @Inject
     CurrentUser currentUser;
 
+    @Inject
+    EntityManager em;
+
     /** Lets the sign-in screen decide whether to offer the demo button at all. */
     @GET
     @Path("status")
@@ -90,7 +98,7 @@ public class DemoResource {
                 "enabled", true,
                 "username", settings.username(),
                 "companyCode", DemoData.COMPANY_CODE,
-                "blurb", "Synthetic dataset in an isolated demo tenant. Nothing leaves this machine."))
+                "blurb", "Synthetic dataset in an isolated demo tenant."))
                 .build();
     }
 
@@ -98,13 +106,20 @@ public class DemoResource {
     @POST
     @Path("session")
     @PermitAll
-    public Response session() {
+    public Response session(@HeaderParam("X-Demo-Workspace") String workspaceKey) {
         if (!settings.enabled()) {
             throw new NotFoundException("Demo mode is not enabled.");
         }
+        String code = workspaceCode(workspaceKey);
         Map<String, Object> body = inSeedTransaction(() -> {
-            demoData.ensureWorkspace();
-            Company company = demoData.company();
+            if (settings.hosted()) {
+                lockWorkspace(code);
+            }
+            Company company = Company.find("code", code).firstResult();
+            if (company == null || !settings.hosted()) {
+                demoData.ensureWorkspace(code);
+                company = demoData.company(code);
+            }
             AppUser user = demoUser(company);
             return sessions.issue(user, company, company.id,
                     new HashSet<>(sessions.roleCodes(user.id, company.id)), true);
@@ -118,11 +133,40 @@ public class DemoResource {
     @Authenticated
     public Map<String, Object> reset() {
         requireDemoSession();
-        Long demoCompanyId = demoData.company().id;
         return inSeedTransaction(() -> {
-            demoData.resetTenant(demoCompanyId);
-            return demoData.ensureWorkspace();
+            Company company = Company.findById(currentUser.companyId());
+            if (company == null || !DemoData.isDemoCompany(company.code)
+                    || settings.hosted() != company.code.startsWith(DemoData.HOSTED_PREFIX)) {
+                throw ApiException.forbidden("This demo workspace is no longer available.");
+            }
+            String code = company.code;
+            if (settings.hosted()) {
+                lockWorkspace(code);
+                em.refresh(company);
+            }
+            demoData.resetTenant(company.id);
+            return demoData.ensureWorkspace(code);
         });
+    }
+
+    // The desktop keeps the secret. Only a fingerprint fits in the public company code.
+    private String workspaceCode(String key) {
+        if (!settings.hosted()) return DemoData.COMPANY_CODE;
+        if (key == null || !key.matches("[A-Za-z0-9_-]{43}")) {
+            throw ApiException.badRequest("A valid demo workspace key is required.");
+        }
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(key.getBytes(StandardCharsets.US_ASCII));
+            return DemoData.HOSTED_PREFIX + Base64.getUrlEncoder().encodeToString(digest).substring(0, 15);
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    // Serialize concurrent launches and resets for this workspace in PostgreSQL.
+    private void lockWorkspace(String code) {
+        em.createNativeQuery("select 1 from pg_advisory_xact_lock(hashtext(?1))")
+                .setParameter(1, code).getSingleResult();
     }
 
     /**
@@ -140,7 +184,7 @@ public class DemoResource {
         return Response.noContent().build();
     }
 
-    // ------------------------------------------------------------------ internals
+    // Internals
 
     private void requireDemoSession() {
         if (!settings.enabled()) {

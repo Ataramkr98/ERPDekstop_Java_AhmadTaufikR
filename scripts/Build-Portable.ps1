@@ -1,4 +1,4 @@
-param([switch]$SkipBuild)
+param([switch]$SkipBuild, [string]$DemoServer)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 Push-Location $projectRoot
@@ -31,6 +31,16 @@ try {
     $destination = Join-Path $projectRoot "dist/portfolio-$stamp"
     New-Item -ItemType Directory -Force -Path $staging,$destination | Out-Null
     Copy-Item -LiteralPath $jar -Destination $staging
+    if ($DemoServer) {
+        if ($DemoServer -notmatch '^https://[a-zA-Z0-9.-]+$') { throw 'Expected an HTTPS origin.' }
+        & $jpackage --type app-image --name ERP-Demo --app-version 1.0.0 --vendor 'ERP Workspace' --dest $destination --input $staging --main-jar 'erp-desktop-1.0.0-SNAPSHOT-runner.jar' --main-class com.erp.desktop.Main --add-modules 'java.base,java.desktop,java.net.http,java.naming,java.sql,java.management,java.security.jgss,java.instrument,jdk.unsupported,jdk.crypto.ec,jdk.charsets,java.xml,java.logging,java.transaction.xa,jdk.management,java.rmi,jdk.zipfs' --jlink-options '--strip-debug --no-man-pages --no-header-files' --java-options "-Xmx768m -Derp.demo.server=$DemoServer"
+        if ($LASTEXITCODE -ne 0) { throw 'Native packaging failed.' }
+        $archive = Join-Path $destination 'ERP-Demo.zip'
+        & tar.exe -a -cf $archive -C $destination ERP-Demo
+        if ($LASTEXITCODE -ne 0) { throw 'Archive creation failed.' }
+        Write-Output $archive
+        return
+    }
     $demoLauncher = Join-Path $staging 'demo-launcher.properties'
     @('main-class=com.erp.desktop.Main', 'java-options=-Xmx768m -Dquarkus.profile=demo') | Set-Content -LiteralPath $demoLauncher -Encoding ASCII
     # SmallRye loads configuration through the jar filesystem provider. jdk.zipfs

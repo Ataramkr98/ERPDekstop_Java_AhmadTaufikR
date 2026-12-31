@@ -102,7 +102,7 @@ public class MainWindow {
         }
     }
 
-    // ------------------------------------------------------------------ layout
+    // Layout
 
     private void build() {
         root.getStyleClass().add("app-root");
@@ -308,7 +308,7 @@ public class MainWindow {
         return bar;
     }
 
-    // ------------------------------------------------------------------ navigation
+    // Navigation
 
     /**
      * Rebuilds the tree from the catalog, keeping only entries matching the search box.
@@ -370,7 +370,7 @@ public class MainWindow {
         return api.roles().contains("ADMIN") || !ADMIN_ONLY.contains(path);
     }
 
-    // ------------------------------------------------------------------ screens
+    // Screens
 
     private void openOverview() {
         if (disposed) return;
@@ -439,7 +439,7 @@ public class MainWindow {
         }
     }
 
-    // ------------------------------------------------------------------ demo actions
+    // Demo actions
 
     private void confirmResetDemo() {
         Ui.onFxThread(() -> {

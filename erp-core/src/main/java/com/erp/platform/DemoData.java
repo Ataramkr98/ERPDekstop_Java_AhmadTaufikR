@@ -83,6 +83,11 @@ public class DemoData {
 
     /** The one-off demo tenant. Kept in a static so every seeding entry point agrees. */
     public static final String COMPANY_CODE = "DEMO";
+    static final String HOSTED_PREFIX = COMPANY_CODE + "-";
+
+    static boolean isDemoCompany(String code) {
+        return COMPANY_CODE.equals(code) || code.startsWith(HOSTED_PREFIX);
+    }
 
     @Inject
     EntityManager em;
@@ -90,7 +95,7 @@ public class DemoData {
     @Inject
     AuditService audit;
 
-    // ------------------------------------------------------------------ master data
+    // Master data
 
     /**
      * Creates (or repairs) the demo tenant and its master data. Runs without a JWT, so
@@ -98,8 +103,8 @@ public class DemoData {
      * {@code companyId}.
      */
     @Transactional
-    public Map<String, Object> ensureWorkspace() {
-        Company company = company();
+    public Map<String, Object> ensureWorkspace(String code) {
+        Company company = company(code);
         Long c = company.id;
         repairLineOwnership(c);
         String currency = "USD";
@@ -161,7 +166,7 @@ public class DemoData {
         PurVendor consult = one(PurVendor.class, c, "code", "V-2004",
                 v -> { vendor(v, "V-2004", "Consult & Build", "SUBCONTRACTOR", "30", "NL"); v.leadTimeDays = 45; });
 
-        // -------------------------------------------------------------- documents
+        // Documents
         LocalDate today = LocalDate.now();
         String prefix = today.getYear() + "-";
 
@@ -229,7 +234,7 @@ public class DemoData {
         return summary(c);
     }
 
-    // ------------------------------------------------------------------ tenant reset
+    // Tenant reset
 
     /**
      * Removes every row that belongs to the demo tenant so the next
@@ -287,9 +292,9 @@ public class DemoData {
 
     /** The demo tenant, created on first use. */
     @Transactional
-    public Company company() {
+    public Company company(String code) {
         List<Company> found = em.createQuery("select c from Company c where c.code = :code", Company.class)
-                .setParameter("code", COMPANY_CODE).getResultList();
+                .setParameter("code", code).getResultList();
         if (!found.isEmpty()) {
             Company existing = found.getFirst();
             if (existing.companyId == null) {
@@ -299,7 +304,7 @@ public class DemoData {
             return existing;
         }
         Company company = new Company();
-        company.code = COMPANY_CODE;
+        company.code = code;
         company.name = "Demo Workspace";
         company.legalName = "Demo Workspace BV";
         company.taxId = "NL000000000B01";
@@ -320,7 +325,7 @@ public class DemoData {
         return company;
     }
 
-    // ------------------------------------------------------------------ helpers
+    // Helpers
 
     private void seedCurrencies(Long c) {
         one(Currency.class, c, "code", "USD", x -> { x.code = "USD"; x.name = "US dollar"; x.symbol = "$"; x.minorUnits = 2; x.enabled = Boolean.TRUE; });

@@ -266,7 +266,7 @@ public final class Bootstrap {
                     : "createdb failed (rc=" + rc + ")");
     }
 
-    // ------------------------------------------------------------------ helpers
+    // Helpers
 
     /** Port our cluster is listening on, as recorded by the postmaster, or -1. */
     private static int recordedPort(Path pgData) {
@@ -326,7 +326,7 @@ public final class Bootstrap {
     }
 
     /**
-     * True when the user has asked us NOT to start a bundled PostgreSQL — typically
+     * True when the user has asked us NOT to start a bundled PostgreSQL, typically
      * because they configured a remote database (Neon, RDS, ...) via DB_JDBC_URL or
      * because they want the app to talk to an existing PostgreSQL on this machine.
      * System properties outrank environment variables.
@@ -492,7 +492,7 @@ public final class Bootstrap {
         return Path.of(System.getProperty("java.home")).getParent();
     }
 
-    // --------------------------------------------------------------------- log
+    // Log
 
     private static void initLog(Path installRoot) {
         // Prefer the per-user root: <install>\logs is not writable under

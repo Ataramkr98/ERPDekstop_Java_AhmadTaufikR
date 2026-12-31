@@ -73,8 +73,10 @@ public class AuthResource {
 
         // Demo identities share the configured display name with possible real
         // accounts, but can never be selected by normal sign-in.
-        AppUser user = AppUser.find("username = ?1 and (companyId is null or companyId not in (select c.id from Company c where c.code = ?2))",
-                username, DemoData.COMPANY_CODE).withLock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE).firstResult();
+        AppUser user = AppUser.find("username = ?1 and (companyId is null or companyId not in "
+                + "(select c.id from Company c where c.code = ?2 or c.code like ?3))",
+                username, DemoData.COMPANY_CODE, DemoData.HOSTED_PREFIX + "%")
+                .withLock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE).firstResult();
         if (user == null) {
             user = AppUser.find("username", username).withLock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE).firstResult();
         }
@@ -99,7 +101,7 @@ public class AuthResource {
             throw lockedOut();
         }
         Company accountCompany = user.companyId == null ? null : Company.findById(user.companyId);
-        if (accountCompany != null && DemoData.COMPANY_CODE.equals(accountCompany.code)) {
+        if (accountCompany != null && DemoData.isDemoCompany(accountCompany.code)) {
             throw ApiException.forbidden("Demo accounts use the demo entry point, not normal sign-in.");
         }
 
@@ -123,7 +125,7 @@ public class AuthResource {
         if (company == null || !Boolean.TRUE.equals(company.active) || Boolean.FALSE.equals(company.enabled)) {
             throw ApiException.forbidden("Your company is inactive. Contact your administrator.");
         }
-        if (DemoData.COMPANY_CODE.equals(company.code)) {
+        if (DemoData.isDemoCompany(company.code)) {
             throw ApiException.forbidden("Demo accounts use the demo entry point, not normal sign-in.");
         }
 

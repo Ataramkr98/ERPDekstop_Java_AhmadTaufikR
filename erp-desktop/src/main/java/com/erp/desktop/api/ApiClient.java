@@ -2,6 +2,12 @@ package com.erp.desktop.api;
 
 import java.io.IOException;
 import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.nio.file.FileAlreadyExistsException;
+import java.security.SecureRandom;
+import java.util.Base64;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -44,6 +50,7 @@ public class ApiClient {
     }
 
     private final String baseUrl;
+    private boolean hostedDemo;
     private final HttpClient http = HttpClient.newBuilder()
             .connectTimeout(TIMEOUT)
             .version(HttpClient.Version.HTTP_1_1)
@@ -65,6 +72,39 @@ public class ApiClient {
 
     public ApiClient(String baseUrl) {
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+    }
+
+    public static ApiClient hostedDemo(String server) {
+        URI uri = URI.create(server);
+        if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null) {
+            throw new IllegalArgumentException("The demo requires an HTTPS server.");
+        }
+        ApiClient client = new ApiClient(server);
+        client.hostedDemo = true;
+        return client;
+    }
+
+    private String workspaceKey() {
+        Path directory = Path.of(System.getProperty("user.home"), ".erp-demo", URI.create(baseUrl).getHost());
+        Path file = directory.resolve("workspace.key");
+        try {
+            Files.createDirectories(directory);
+            if (Files.notExists(file)) {
+                byte[] bytes = new byte[32];
+                new SecureRandom().nextBytes(bytes);
+                try {
+                    Files.writeString(file, Base64.getUrlEncoder().withoutPadding().encodeToString(bytes),
+                            StandardOpenOption.CREATE_NEW);
+                } catch (FileAlreadyExistsException concurrentLaunch) {
+                    // Another instance created the key first.
+                }
+            }
+            String key = Files.readString(file).strip();
+            if (!key.matches("[A-Za-z0-9_-]{43}")) throw new IOException("Invalid workspace key");
+            return key;
+        } catch (IOException ex) {
+            throw new ApiCallException(0, "Cannot access your demo workspace key. Check your user folder.");
+        }
     }
 
     public String baseUrl() {
@@ -133,7 +173,7 @@ public class ApiClient {
         }
     }
 
-    // ------------------------------------------------------------------ sessions
+    // Sessions
 
     public JsonNode login(String username, String password) {
         JsonNode body = post("/api/auth/login", JSON.createObjectNode()
@@ -187,7 +227,7 @@ public class ApiClient {
         }
     }
 
-    // ------------------------------------------------------------------ generic calls
+    // Generic calls
 
     public JsonNode get(String path) {
         return get(path, true);
@@ -294,7 +334,7 @@ public class ApiClient {
         }
     }
 
-    // ------------------------------------------------------------------ internals
+    // Internals
 
     private void adopt(JsonNode body) {
         String token = body.path("token").asText("");
@@ -317,6 +357,11 @@ public class ApiClient {
         HttpRequest.Builder request = HttpRequest.newBuilder(uri(path))
                 .timeout(TIMEOUT)
                 .header("Accept", "application/json");
+        if (hostedDemo && path.equals("/api/demo/session")) {
+            request.header("X-Demo-Workspace", workspaceKey()).timeout(Duration.ofMinutes(3));
+        } else if (hostedDemo && path.equals("/api/demo/reset")) {
+            request.timeout(Duration.ofMinutes(3));
+        }
         if (auth) {
             String token = bearerToken;
             if (token == null || token.isBlank()) {

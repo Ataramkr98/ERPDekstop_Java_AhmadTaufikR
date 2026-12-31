@@ -126,7 +126,7 @@ public class CurrentUser {
         }
     }
 
-    // ---------------------------------------------------------------- statics
+    // Statics
 
     /** Safe accessor for JPA lifecycle callbacks that run outside CDI-managed code. */
     public static String usernameOrSystem() {

@@ -38,7 +38,13 @@ public class DesktopApp extends Application {
 
     private static final AtomicBoolean QUARKUS_STARTED = new AtomicBoolean();
 
-    private final ApiClient api = new ApiClient(port());
+    private static final String SERVER = System.getProperty("erp.demo.server", "").strip();
+
+    static boolean hosted() {
+        return !SERVER.isEmpty();
+    }
+
+    private final ApiClient api = hosted() ? ApiClient.hostedDemo(SERVER) : new ApiClient(port());
     private Stage stage;
     private final AtomicBoolean busy = new AtomicBoolean();
     /**
@@ -83,7 +89,7 @@ public class DesktopApp extends Application {
         probe();
     }
 
-    // ------------------------------------------------------------------ connecting
+    // Connecting
 
     /** Checks the service, then asks it whether this build offers the demo. */
     private void probe() {
@@ -103,7 +109,8 @@ public class DesktopApp extends Application {
     private void serviceUnreachable() {
         progress.setVisible(false);
         error("The ERP service is not reachable at " + api.baseUrl() + ".");
-        status("Start it with run-desktop.cmd (single window) or run-backend.cmd, then choose Reload.");
+        status(hosted() ? "Check your internet connection and choose Reload."
+                : "Start it with run-desktop.cmd (single window) or run-backend.cmd, then choose Reload.");
         reloadButton.setVisible(true);
         signInButton.setDisable(true);
         demoButton.setVisible(false);
@@ -117,12 +124,25 @@ public class DesktopApp extends Application {
         Ui.async(() -> api.demoAvailable(), offered -> {
             progress.setVisible(false);
             boolean demo = Boolean.TRUE.equals(offered);
+            if (hosted()) {
+                if (!demo) {
+                    serviceUnreachable();
+                    return;
+                }
+                demoButton.setVisible(true);
+                status("Open your private demo workspace with sample records.");
+                return;
+            }
             demoButton.setVisible(demo);
             signInButton.setDisable(false);
             status(demo
                     ? "Sign in, or explore a synthetic dataset in an isolated demo tenant."
                     : "Sign in to continue.");
         }, error -> {
+            if (hosted()) {
+                serviceUnreachable();
+                return;
+            }
             progress.setVisible(false);
             signInButton.setDisable(false);
             status("Sign in to continue.");
@@ -135,6 +155,10 @@ public class DesktopApp extends Application {
      * started and this app is a pure client.
      */
     private void bootQuarkus() {
+        if (hosted()) {
+            serviceUnreachable();
+            return;
+        }
         if (QUARKUS_STARTED.get() || bootAttempted || shuttingDown.get()) {
             return;
         }
@@ -186,7 +210,7 @@ public class DesktopApp extends Application {
         }, error -> Ui.onFxThread(this::serviceUnreachable));
     }
 
-    // ------------------------------------------------------------------ sign-in screen
+    // Sign-in screen
 
     private void buildSignIn() {
         usernameField = new TextField();
@@ -235,6 +259,9 @@ public class DesktopApp extends Application {
                 signInError,
                 signInStatus);
         form.setMaxWidth(Double.MAX_VALUE);
+        if (hosted()) {
+            form.getChildren().setAll(demoButton, progress, reloadButton, signInError, signInStatus);
+        }
         form.getStyleClass().add("form");
 
         VBox content = Ui.column(
@@ -266,18 +293,10 @@ public class DesktopApp extends Application {
         signInButton.setDisable(true);
         demoButton.setVisible(false);
         bootAttempted = false;
-        status("Contacting the ERP service...");
-        progress.setVisible(true);
-        Ui.async(() -> api.isUp(), up -> {
-            if (Boolean.TRUE.equals(up)) {
-                offerDemo();
-            } else {
-                bootQuarkus();
-            }
-        }, error -> Ui.onFxThread(this::bootQuarkus));
+        probe();
     }
 
-    // ------------------------------------------------------------------ actions
+    // Actions
 
     private void signIn() {
         if (!busy.compareAndSet(false, true)) {
@@ -347,7 +366,7 @@ public class DesktopApp extends Application {
         signInError.setVisible(true);
     }
 
-    // ------------------------------------------------------------------ main window
+    // Main window
 
     private void openMainWindow() {
         if (mainWindow != null) {

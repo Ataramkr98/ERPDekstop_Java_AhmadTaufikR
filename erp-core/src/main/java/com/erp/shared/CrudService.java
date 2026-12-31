@@ -32,7 +32,7 @@ public class CrudService {
     @Inject
     EntityManager em;
 
-    // ------------------------------------------------------------------ read
+    // Read
 
     public <T extends BaseEntity> PageResult<T> search(Class<T> cls, CrudQuery q, String[] searchFields) {
         Where where = buildWhere(cls, q, searchFields);
@@ -76,7 +76,7 @@ public class CrudService {
         return em.find(cls, id);
     }
 
-    // ----------------------------------------------------------------- write
+    // Write
 
     public <T extends BaseEntity> T save(T entity) {
         if (entity.id == null) {
@@ -93,7 +93,7 @@ public class CrudService {
         em.merge(entity);
     }
 
-    // --------------------------------------------------------------- helpers
+    // Helpers
 
     public static String entityName(Class<?> cls) {
         Entity ann = cls.getAnnotation(Entity.class);
@@ -134,7 +134,7 @@ public class CrudService {
         return dataFields(cls).stream().anyMatch(f -> f.getName().equals(name));
     }
 
-    // ---------------------------------------------------------------- where
+    // Where
 
     private <T extends BaseEntity> Where buildWhere(Class<T> cls, CrudQuery q, String[] searchFields) {
         StringBuilder sb = new StringBuilder();

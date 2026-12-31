@@ -36,7 +36,7 @@ public final class HistoryDialog extends Dialog<Void> {
         table.setPlaceholder(Ui.emptyState("No recorded activity", "Changes made through the application are recorded here."));
         snapshot.setEditable(false); snapshot.setWrapText(true); snapshot.setPrefRowCount(7);
         table.getSelectionModel().selectedItemProperty().addListener((obs, old, row) -> snapshot.setText(row == null ? "" :
-                "Before\n" + row.path("beforeValue").asText("—") + "\n\nAfter\n" + row.path("afterValue").asText("—")));
+                "Before\n" + row.path("beforeValue").asText("Not set") + "\n\nAfter\n" + row.path("afterValue").asText("Not set")));
         getDialogPane().setContent(new VBox(8, table, new HBox(8, previous, next), status, snapshot));
         getDialogPane().setPrefWidth(740); getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
         setOnHidden(e -> { disposed = true; if (task != null) task.cancel(); });

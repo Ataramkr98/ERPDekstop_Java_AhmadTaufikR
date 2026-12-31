@@ -95,16 +95,16 @@ public class OverviewView implements AutoCloseable {
         else for (JsonNode row : data.path("items")) {
             FlowPane fields = new FlowPane(16, 8); fields.getStyleClass().add("document-row");
             Label key = Ui.label(row.path(number).asText("#" + row.path("id").asText()), "cell-key"); key.setMinWidth(184);
-            Label state = Ui.pill(row.path("status").asText("—").replace('_', ' '), "record-state"); state.setMinWidth(120);
+            Label state = Ui.pill(row.path("status").asText("Not set").replace('_', ' '), "record-state"); state.setMinWidth(120);
             Label money = Ui.muted(amount(row)); money.setMinWidth(104);
-            fields.getChildren().addAll(key, state, money, Ui.muted(row.path(date).asText("—"))); rows.getChildren().add(fields);
+            fields.getChildren().addAll(key, state, money, Ui.muted(row.path(date).asText("Not set"))); rows.getChildren().add(fields);
         }
         rows.getStyleClass().add("activity-section"); return rows;
     }
     private static String amount(JsonNode row) {
         for (String field : List.of("totalAmount", "totalValue", "amount")) if (row.path(field).isNumber())
             return (row.path("currency").asText("") + " " + String.format("%,.2f", row.path(field).decimalValue())).trim();
-        return "—";
+        return "-";
     }
     public void dispose() { disposed = true; if (request != null) request.cancel(); }
     public void close() { dispose(); }

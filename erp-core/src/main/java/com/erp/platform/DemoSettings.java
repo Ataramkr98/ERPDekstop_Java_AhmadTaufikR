@@ -30,6 +30,13 @@ public class DemoSettings {
     @ConfigProperty(name = "erp.demo.username", defaultValue = "demo")
     String username;
 
+    @ConfigProperty(name = "erp.demo.hosted", defaultValue = "false")
+    boolean hosted;
+
+    public boolean hosted() {
+        return hosted && enabled();
+    }
+
     /** True only when demo mode was explicitly enabled and the profile is not production. */
     public boolean enabled() {
         return configured && !isProductionProfile();

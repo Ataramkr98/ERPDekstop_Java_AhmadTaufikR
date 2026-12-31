@@ -90,7 +90,7 @@ public final class Ui {
         }
     }
 
-    // ------------------------------------------------------------------ structure
+    // Structure
 
     public static VBox column(Node... children) {
         VBox box = new VBox(8, children);
@@ -119,7 +119,7 @@ public final class Ui {
         return new Insets(value);
     }
 
-    // ------------------------------------------------------------------ typography
+    // Typography
 
     public static Label label(String text, String styleClass) {
         Label label = new Label(text);
@@ -150,7 +150,7 @@ public final class Ui {
         return label;
     }
 
-    // ------------------------------------------------------------------ controls
+    // Controls
 
     public static Button button(String text, Runnable action) {
         Button button = new Button(text);
@@ -183,7 +183,7 @@ public final class Ui {
         return button;
     }
 
-    // ------------------------------------------------------------------ feedback
+    // Feedback
 
     /** Shown when a table has no rows: says why it is empty and what to do next. */
     public static Node emptyState(String heading, String detail) {
@@ -229,7 +229,7 @@ public final class Ui {
         return box;
     }
 
-    // ------------------------------------------------------------------ threading
+    // Threading
 
     /** Runs on the FX thread whether or not the caller is already there. */
     public static void onFxThread(Runnable action) {

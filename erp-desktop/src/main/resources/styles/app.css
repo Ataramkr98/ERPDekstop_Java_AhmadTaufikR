@@ -7,7 +7,7 @@
  * rule does not improve legibility, hierarchy or affordance it does not belong.
  */
 
-/* ------------------------------------------------------------------ tokens */
+/* Tokens */
 
 .root {
     -fx-font-family: "Segoe UI";
@@ -55,7 +55,7 @@
     -fx-text-fill: -erp-text;
 }
 
-/* ------------------------------------------------------------------ typography */
+/* Typography */
 
 .title {
     -fx-font-size: 21px;
@@ -121,7 +121,7 @@
     -fx-border-color: -erp-warning-border;
 }
 
-/* ------------------------------------------------------------------ sign-in */
+/* Sign-in */
 
 .auth-root {
     -fx-background-color: -erp-bg;
@@ -137,7 +137,7 @@
     -fx-text-fill: -erp-text-muted;
 }
 
-/* ------------------------------------------------------------------ shell */
+/* Shell */
 
 .app-root {
     -fx-background-color: -erp-bg;
@@ -261,7 +261,7 @@
     -fx-text-fill: -erp-text;
 }
 
-/* ------------------------------------------------------------------ pages */
+/* Pages */
 
 .entity-view, .overview {
     -fx-background-color: -erp-bg;
@@ -302,7 +302,7 @@
     -fx-font-size: 12.5px;
 }
 
-/* ------------------------------------------------------------------ overview */
+/* Overview */
 
 .metric {
     -fx-background-color: -erp-surface;
@@ -349,7 +349,7 @@
     -fx-text-fill: -erp-text;
 }
 
-/* ------------------------------------------------------------------ controls */
+/* Controls */
 
 .button {
     -fx-background-color: -erp-surface;
@@ -491,7 +491,7 @@
     -fx-pref-height: 3px;
 }
 
-/* ------------------------------------------------------------------ table */
+/* Table */
 
 .table-view {
     -fx-background-color: -erp-surface;
@@ -580,7 +580,7 @@
     -fx-background-color: transparent;
 }
 
-/* ------------------------------------------------------------------ dialogs */
+/* Dialogs */
 
 .dialog-pane {
     -fx-background-color: -erp-surface;
