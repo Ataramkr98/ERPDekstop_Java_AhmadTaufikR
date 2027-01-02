@@ -16,70 +16,37 @@ import jakarta.persistence.Table;
 @Table(name = "inv_location")
 public class InvLocation extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 40, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 120)
     public String name;
 
-    /**
-     * warehouseId
-     */
     @Column(name = "warehouse_id", nullable = false)
     public Long warehouseId;
 
-    /**
-     * parentId
-     */
     @Column(name = "parent_id")
     public Long parentId;
 
-    /**
-     * locationType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "location_type", length = 40)
     public LocationType locationType;
 
-    /**
-     * aisle
-     */
     @Column(name = "aisle", length = 20)
     public String aisle;
 
-    /**
-     * rack
-     */
     @Column(name = "rack", length = 20)
     public String rack;
 
-    /**
-     * shelf
-     */
     @Column(name = "shelf", length = 20)
     public String shelf;
 
-    /**
-     * bin
-     */
     @Column(name = "bin", length = 20)
     public String bin;
 
-    /**
-     * pickable
-     */
     @Column(name = "pickable")
     public Boolean pickable;
 
-    /**
-     * receivable
-     */
     @Column(name = "receivable")
     public Boolean receivable;
 

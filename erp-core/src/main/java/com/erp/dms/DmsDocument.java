@@ -19,27 +19,15 @@ import jakarta.persistence.Table;
 @Table(name = "dms_document")
 public class DmsDocument extends BaseEntity {
 
-    /**
-     * documentNumber
-     */
     @Column(name = "document_number", length = 40, nullable = false)
     public String documentNumber;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 300, nullable = false)
     public String name;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 
-    /**
-     * folderId
-     */
     @Column(name = "folder_id")
     public Long folderId;
 
@@ -49,33 +37,18 @@ public class DmsDocument extends BaseEntity {
     @Column(name = "document_type", length = 60)
     public String documentType;
 
-    /**
-     * entityType
-     */
     @Column(name = "entity_type", length = 120)
     public String entityType;
 
-    /**
-     * entityId
-     */
     @Column(name = "entity_id")
     public Long entityId;
 
-    /**
-     * fileName
-     */
     @Column(name = "file_name", length = 300)
     public String fileName;
 
-    /**
-     * mimeType
-     */
     @Column(name = "mime_type", length = 120)
     public String mimeType;
 
-    /**
-     * fileSizeBytes
-     */
     @Column(name = "file_size_bytes")
     public Long fileSizeBytes;
 
@@ -91,15 +64,9 @@ public class DmsDocument extends BaseEntity {
     @Column(name = "checksum", length = 128)
     public String checksum;
 
-    /**
-     * currentVersion
-     */
     @Column(name = "current_version")
     public Integer currentVersion;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public DocumentStatus status;
@@ -110,15 +77,9 @@ public class DmsDocument extends BaseEntity {
     @Column(name = "checked_out_by", length = 120)
     public String checkedOutBy;
 
-    /**
-     * checkedOutAt
-     */
     @Column(name = "checked_out_at")
     public Instant checkedOutAt;
 
-    /**
-     * ownerUsername
-     */
     @Column(name = "owner_username", length = 120)
     public String ownerUsername;
 
@@ -128,9 +89,6 @@ public class DmsDocument extends BaseEntity {
     @Column(name = "retention_until")
     public LocalDate retentionUntil;
 
-    /**
-     * accessLevel
-     */
     @Column(name = "access_level", length = 20)
     public String accessLevel;
 

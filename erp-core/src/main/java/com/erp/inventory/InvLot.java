@@ -19,70 +19,37 @@ import jakarta.persistence.Table;
 @Table(name = "inv_lot")
 public class InvLot extends BaseEntity {
 
-    /**
-     * lotNumber
-     */
     @Column(name = "lot_number", length = 60, nullable = false)
     public String lotNumber;
 
-    /**
-     * itemId
-     */
     @Column(name = "item_id", nullable = false)
     public Long itemId;
 
-    /**
-     * manufacturingDate
-     */
     @Column(name = "manufacturing_date")
     public LocalDate manufacturingDate;
 
-    /**
-     * expiryDate
-     */
     @Column(name = "expiry_date")
     public LocalDate expiryDate;
 
-    /**
-     * supplierLotNumber
-     */
     @Column(name = "supplier_lot_number", length = 60)
     public String supplierLotNumber;
 
-    /**
-     * vendorId
-     */
     @Column(name = "vendor_id")
     public Long vendorId;
 
-    /**
-     * quantity
-     */
     @Column(name = "quantity", precision = 9, scale = 6)
     public BigDecimal quantity;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public LotStatus status;
 
-    /**
-     * potency
-     */
     @Column(name = "potency", length = 40)
     public String potency;
 
-    /**
-     * grade
-     */
     @Column(name = "grade", length = 40)
     public String grade;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

@@ -17,40 +17,22 @@ import jakarta.persistence.Table;
 @Table(name = "mfg_routing")
 public class MfgRouting extends BaseEntity {
 
-    /**
-     * routingCode
-     */
     @Column(name = "routing_code", length = 40, nullable = false)
     public String routingCode;
 
-    /**
-     * itemId
-     */
     @Column(name = "item_id", nullable = false)
     public Long itemId;
 
-    /**
-     * revision
-     */
     @Column(name = "revision", length = 20)
     public String revision;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public RoutingStatus status;
 
-    /**
-     * totalSetupMinutes
-     */
     @Column(name = "total_setup_minutes", precision = 9, scale = 6)
     public BigDecimal totalSetupMinutes;
 
-    /**
-     * totalRunMinutes
-     */
     @Column(name = "total_run_minutes", precision = 9, scale = 6)
     public BigDecimal totalRunMinutes;
 
@@ -60,9 +42,6 @@ public class MfgRouting extends BaseEntity {
     @Column(name = "total_cost", precision = 19, scale = 4)
     public BigDecimal totalCost;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

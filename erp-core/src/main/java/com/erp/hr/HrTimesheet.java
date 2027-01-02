@@ -20,52 +20,28 @@ import jakarta.persistence.Table;
 @Table(name = "hr_timesheet")
 public class HrTimesheet extends BaseEntity {
 
-    /**
-     * employeeId
-     */
     @Column(name = "employee_id", nullable = false)
     public Long employeeId;
 
-    /**
-     * weekStartDate
-     */
     @Column(name = "week_start_date", nullable = false)
     public LocalDate weekStartDate;
 
-    /**
-     * totalHours
-     */
     @Column(name = "total_hours", precision = 9, scale = 6)
     public BigDecimal totalHours;
 
-    /**
-     * billableHours
-     */
     @Column(name = "billable_hours", precision = 9, scale = 6)
     public BigDecimal billableHours;
 
-    /**
-     * overtimeHours
-     */
     @Column(name = "overtime_hours", precision = 9, scale = 6)
     public BigDecimal overtimeHours;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public TimesheetStatus status;
 
-    /**
-     * approvedBy
-     */
     @Column(name = "approved_by", length = 120)
     public String approvedBy;
 
-    /**
-     * approvedAt
-     */
     @Column(name = "approved_at")
     public Instant approvedAt;
 

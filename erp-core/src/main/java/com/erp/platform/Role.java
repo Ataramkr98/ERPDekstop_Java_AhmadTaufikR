@@ -13,21 +13,12 @@ import jakarta.persistence.Table;
 @Table(name = "role")
 public class Role extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 40, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 120, nullable = false)
     public String name;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 

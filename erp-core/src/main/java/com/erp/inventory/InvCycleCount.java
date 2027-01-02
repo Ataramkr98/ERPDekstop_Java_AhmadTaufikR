@@ -19,41 +19,23 @@ import jakarta.persistence.Table;
 @Table(name = "inv_cycle_count")
 public class InvCycleCount extends BaseEntity {
 
-    /**
-     * countNumber
-     */
     @Column(name = "count_number", length = 40, nullable = false)
     public String countNumber;
 
-    /**
-     * warehouseId
-     */
     @Column(name = "warehouse_id", nullable = false)
     public Long warehouseId;
 
-    /**
-     * countDate
-     */
     @Column(name = "count_date", nullable = false)
     public LocalDate countDate;
 
-    /**
-     * countType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "count_type", length = 40)
     public CountType countType;
 
-    /**
-     * abcClass
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "abc_class", length = 40)
     public AbcClass abcClass;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public CycleCountStatus status;
@@ -64,51 +46,27 @@ public class InvCycleCount extends BaseEntity {
     @Column(name = "blind_count")
     public Boolean blindCount;
 
-    /**
-     * frozen
-     */
     @Column(name = "frozen")
     public Boolean frozen;
 
-    /**
-     * lineCount
-     */
     @Column(name = "line_count")
     public Integer lineCount;
 
-    /**
-     * varianceCount
-     */
     @Column(name = "variance_count")
     public Integer varianceCount;
 
-    /**
-     * varianceValue
-     */
     @Column(name = "variance_value", precision = 19, scale = 4)
     public BigDecimal varianceValue;
 
-    /**
-     * varianceTolerancePercent
-     */
     @Column(name = "variance_tolerance_percent", precision = 9, scale = 6)
     public BigDecimal varianceTolerancePercent;
 
-    /**
-     * countedBy
-     */
     @Column(name = "counted_by", length = 120)
     public String countedBy;
 
-    /**
-     * approvedBy
-     */
     @Column(name = "approved_by", length = 120)
     public String approvedBy;
 
-    /**
-     * journalEntryId
-     */
     @Column(name = "journal_entry_id")
     public Long journalEntryId;
 

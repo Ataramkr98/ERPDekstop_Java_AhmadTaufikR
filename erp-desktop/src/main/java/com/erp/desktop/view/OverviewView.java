@@ -79,7 +79,8 @@ public class OverviewView implements AutoCloseable {
         }
     }
     private Node metric(String title, JsonNode value, String hint) {
-        VBox box = new VBox(8, Ui.label(String.format("%,d", value.asLong()), "metric-value"), new Label(title), Ui.muted(hint));
+        String count = value.isIntegralNumber() ? String.format("%,d", value.asLong()) : "Unavailable";
+        VBox box = new VBox(8, Ui.label(count, "metric-value"), new Label(title), Ui.muted(hint));
         box.getStyleClass().add("metric"); box.setPrefWidth(168); box.setMinWidth(152); return box;
     }
     private void fitMetrics() {
@@ -90,8 +91,11 @@ public class OverviewView implements AutoCloseable {
     }
     private Node section(String title, JsonNode data, String number, String date, String path) {
         VBox rows = new VBox(8); Label heading = Ui.label(title, "panel-title"); HBox.setHgrow(heading, Priority.ALWAYS);
-        rows.getChildren().add(new HBox(8, heading, Ui.subtle("Open list", () -> navigate.accept(path))));
-        if (data.path("items").isEmpty()) rows.getChildren().add(Ui.muted("No documents yet."));
+        Button open = Ui.subtle("Open list", () -> navigate.accept(path));
+        open.setAccessibleText("Open " + title.toLowerCase());
+        rows.getChildren().add(new HBox(8, heading, open));
+        if (!data.path("items").isArray()) rows.getChildren().add(Ui.muted("List unavailable. Refresh the overview to try again."));
+        else if (data.path("items").isEmpty()) rows.getChildren().add(Ui.muted("No documents yet. Open the list to view or add records."));
         else for (JsonNode row : data.path("items")) {
             FlowPane fields = new FlowPane(16, 8); fields.getStyleClass().add("document-row");
             Label key = Ui.label(row.path(number).asText("#" + row.path("id").asText()), "cell-key"); key.setMinWidth(184);

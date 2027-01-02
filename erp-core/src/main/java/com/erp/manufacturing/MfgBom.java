@@ -19,9 +19,6 @@ import jakarta.persistence.Table;
 @Table(name = "mfg_bom")
 public class MfgBom extends BaseEntity {
 
-    /**
-     * bomCode
-     */
     @Column(name = "bom_code", length = 40, nullable = false)
     public String bomCode;
 
@@ -31,9 +28,6 @@ public class MfgBom extends BaseEntity {
     @Column(name = "item_id", nullable = false)
     public Long itemId;
 
-    /**
-     * revision
-     */
     @Column(name = "revision", length = 20)
     public String revision;
 
@@ -43,15 +37,9 @@ public class MfgBom extends BaseEntity {
     @Column(name = "quantity", precision = 9, scale = 6)
     public BigDecimal quantity;
 
-    /**
-     * uom
-     */
     @Column(name = "uom", length = 20)
     public String uom;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public BomStatus status;
@@ -62,21 +50,12 @@ public class MfgBom extends BaseEntity {
     @Column(name = "is_phantom")
     public Boolean isPhantom;
 
-    /**
-     * effectiveFrom
-     */
     @Column(name = "effective_from")
     public LocalDate effectiveFrom;
 
-    /**
-     * effectiveTo
-     */
     @Column(name = "effective_to")
     public LocalDate effectiveTo;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

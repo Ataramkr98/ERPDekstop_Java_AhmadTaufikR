@@ -22,15 +22,9 @@ public class AuditLog extends BaseEntity {
     @Column(name = "action", length = 20, nullable = false)
     public String action;
 
-    /**
-     * entityType
-     */
     @Column(name = "entity_type", length = 120)
     public String entityType;
 
-    /**
-     * entityId
-     */
     @Column(name = "entity_id")
     public Long entityId;
 
@@ -46,21 +40,12 @@ public class AuditLog extends BaseEntity {
     @Column(name = "after_value")
     public String afterValue;
 
-    /**
-     * username
-     */
     @Column(name = "username", length = 120)
     public String username;
 
-    /**
-     * occurredAt
-     */
     @Column(name = "occurred_at")
     public Instant occurredAt;
 
-    /**
-     * sourceIp
-     */
     @Column(name = "source_ip", length = 64)
     public String sourceIp;
 

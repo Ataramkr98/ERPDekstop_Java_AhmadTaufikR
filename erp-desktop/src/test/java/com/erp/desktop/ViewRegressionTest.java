@@ -29,10 +29,15 @@ class ViewRegressionTest {
             new Scene((javafx.scene.Parent) root,1100,740);
             root.applyCss();
             ((javafx.scene.Parent) root).layout();
-            assertNotNull(root.lookup("#records-table"));
-            assertNotNull(root.lookup("#entity-search"));
+            assertEquals(entry.label(), root.lookup("#records-table").getAccessibleText());
+            assertTrue(root.lookup("#entity-search").getAccessibleText().startsWith("Search "));
+            assertTrue(root.lookup("#sort-field").getAccessibleText().startsWith("Sort "));
             view.dispose();
         });
+    }
+    @Test void errorsWithoutMessagesOfferRecovery() {
+        assertTrue(Ui.message(new RuntimeException()).contains("try again"));
+        assertEquals("Invalid date", Ui.message(new IllegalArgumentException("Invalid date")));
     }
     @Test void paginationMatchesTheServerDefaultPageSize() {
         // The generic CRUD defaults to 50 rows; the grid must request the same page

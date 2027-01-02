@@ -13,21 +13,12 @@ import jakarta.persistence.Table;
 @Table(name = "fin_profit_center")
 public class FinProfitCenter extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 30, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * parentId
-     */
     @Column(name = "parent_id")
     public Long parentId;
 

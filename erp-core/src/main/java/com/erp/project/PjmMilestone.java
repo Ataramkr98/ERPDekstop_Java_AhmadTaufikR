@@ -19,70 +19,37 @@ import jakarta.persistence.Table;
 @Table(name = "pjm_milestone")
 public class PjmMilestone extends BaseEntity {
 
-    /**
-     * projectId
-     */
     @Column(name = "project_id", nullable = false)
     public Long projectId;
 
-    /**
-     * taskId
-     */
     @Column(name = "task_id")
     public Long taskId;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * sequence
-     */
     @Column(name = "sequence", length = 20)
     public String sequence;
 
-    /**
-     * plannedDate
-     */
     @Column(name = "planned_date")
     public LocalDate plannedDate;
 
-    /**
-     * achievedDate
-     */
     @Column(name = "achieved_date")
     public LocalDate achievedDate;
 
-    /**
-     * milestoneAmount
-     */
     @Column(name = "milestone_amount", precision = 19, scale = 4)
     public BigDecimal milestoneAmount;
 
-    /**
-     * percentOfContract
-     */
     @Column(name = "percent_of_contract", precision = 9, scale = 6)
     public BigDecimal percentOfContract;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public MilestoneStatus status;
 
-    /**
-     * invoiceId
-     */
     @Column(name = "invoice_id")
     public Long invoiceId;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

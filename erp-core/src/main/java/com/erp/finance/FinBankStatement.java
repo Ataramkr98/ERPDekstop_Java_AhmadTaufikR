@@ -18,64 +18,34 @@ import jakarta.persistence.Table;
 @Table(name = "fin_bank_statement")
 public class FinBankStatement extends BaseEntity {
 
-    /**
-     * bankAccountId
-     */
     @Column(name = "bank_account_id", nullable = false)
     public Long bankAccountId;
 
-    /**
-     * statementRef
-     */
     @Column(name = "statement_ref", length = 80)
     public String statementRef;
 
-    /**
-     * statementDate
-     */
     @Column(name = "statement_date", nullable = false)
     public LocalDate statementDate;
 
-    /**
-     * fromDate
-     */
     @Column(name = "from_date")
     public LocalDate fromDate;
 
-    /**
-     * toDate
-     */
     @Column(name = "to_date")
     public LocalDate toDate;
 
-    /**
-     * openingBalance
-     */
     @Column(name = "opening_balance", precision = 19, scale = 4)
     public BigDecimal openingBalance;
 
-    /**
-     * closingBalance
-     */
     @Column(name = "closing_balance", precision = 19, scale = 4)
     public BigDecimal closingBalance;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public BankStatementStatus status;
 
-    /**
-     * lineCount
-     */
     @Column(name = "line_count")
     public Integer lineCount;
 
-    /**
-     * matchedAmount
-     */
     @Column(name = "matched_amount", precision = 19, scale = 4)
     public BigDecimal matchedAmount;
 

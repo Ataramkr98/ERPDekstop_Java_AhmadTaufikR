@@ -14,15 +14,9 @@ import jakarta.persistence.Table;
 @Table(name = "system_config")
 public class SystemConfig extends BaseEntity {
 
-    /**
-     * configKey
-     */
     @Column(name = "config_key", length = 120, nullable = false)
     public String configKey;
 
-    /**
-     * configValue
-     */
     @Column(name = "config_value")
     public String configValue;
 
@@ -38,9 +32,6 @@ public class SystemConfig extends BaseEntity {
     @Column(name = "value_type", length = 20)
     public String valueType;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 

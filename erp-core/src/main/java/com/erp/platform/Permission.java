@@ -26,9 +26,6 @@ public class Permission extends BaseEntity {
     @Column(name = "module", length = 40)
     public String module;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 

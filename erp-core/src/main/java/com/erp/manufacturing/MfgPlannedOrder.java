@@ -19,40 +19,22 @@ import jakarta.persistence.Table;
 @Table(name = "mfg_planned_order")
 public class MfgPlannedOrder extends BaseEntity {
 
-    /**
-     * mrpRunId
-     */
     @Column(name = "mrp_run_id")
     public Long mrpRunId;
 
-    /**
-     * itemId
-     */
     @Column(name = "item_id", nullable = false)
     public Long itemId;
 
-    /**
-     * requiredDate
-     */
     @Column(name = "required_date", nullable = false)
     public LocalDate requiredDate;
 
-    /**
-     * requiredQuantity
-     */
     @Column(name = "required_quantity", precision = 9, scale = 6)
     public BigDecimal requiredQuantity;
 
-    /**
-     * orderType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "order_type", length = 40)
     public PlannedOrderType orderType;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public PlannedOrderStatus status;
@@ -63,33 +45,18 @@ public class MfgPlannedOrder extends BaseEntity {
     @Column(name = "source_type", length = 30)
     public String sourceType;
 
-    /**
-     * sourceDocumentId
-     */
     @Column(name = "source_document_id")
     public Long sourceDocumentId;
 
-    /**
-     * warehouseId
-     */
     @Column(name = "warehouse_id")
     public Long warehouseId;
 
-    /**
-     * vendorId
-     */
     @Column(name = "vendor_id")
     public Long vendorId;
 
-    /**
-     * convertedOrderId
-     */
     @Column(name = "converted_order_id")
     public Long convertedOrderId;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

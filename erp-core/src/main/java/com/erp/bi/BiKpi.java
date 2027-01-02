@@ -18,21 +18,12 @@ import jakarta.persistence.Table;
 @Table(name = "bi_kpi")
 public class BiKpi extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 40, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * definition
-     */
     @Column(name = "definition")
     public String definition;
 
@@ -72,28 +63,16 @@ public class BiKpi extends BaseEntity {
     @Column(name = "unit", length = 20)
     public String unit;
 
-    /**
-     * targetValue
-     */
     @Column(name = "target_value", precision = 19, scale = 4)
     public BigDecimal targetValue;
 
-    /**
-     * warningThreshold
-     */
     @Column(name = "warning_threshold", precision = 19, scale = 4)
     public BigDecimal warningThreshold;
 
-    /**
-     * trend
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "trend", length = 40)
     public KpiTrend trend;
 
-    /**
-     * owner
-     */
     @Column(name = "owner", length = 120)
     public String owner;
 

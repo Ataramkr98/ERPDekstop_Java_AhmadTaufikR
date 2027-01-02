@@ -16,21 +16,12 @@ import jakarta.persistence.Table;
 @Table(name = "log_proof_of_delivery")
 public class LogProofOfDelivery extends BaseEntity {
 
-    /**
-     * shipmentId
-     */
     @Column(name = "shipment_id", nullable = false)
     public Long shipmentId;
 
-    /**
-     * deliveredAt
-     */
     @Column(name = "delivered_at")
     public Instant deliveredAt;
 
-    /**
-     * receivedBy
-     */
     @Column(name = "received_by", length = 160)
     public String receivedBy;
 
@@ -46,15 +37,9 @@ public class LogProofOfDelivery extends BaseEntity {
     @Column(name = "photo_reference", length = 300)
     public String photoReference;
 
-    /**
-     * latitude
-     */
     @Column(name = "latitude", length = 40)
     public String latitude;
 
-    /**
-     * longitude
-     */
     @Column(name = "longitude", length = 40)
     public String longitude;
 
@@ -64,15 +49,9 @@ public class LogProofOfDelivery extends BaseEntity {
     @Column(name = "temperature_reading", precision = 9, scale = 6)
     public BigDecimal temperatureReading;
 
-    /**
-     * damaged
-     */
     @Column(name = "damaged")
     public Boolean damaged;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

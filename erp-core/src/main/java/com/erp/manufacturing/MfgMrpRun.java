@@ -16,51 +16,27 @@ import jakarta.persistence.Table;
 @Table(name = "mfg_mrp_run")
 public class MfgMrpRun extends BaseEntity {
 
-    /**
-     * runDate
-     */
     @Column(name = "run_date", nullable = false)
     public LocalDate runDate;
 
-    /**
-     * status
-     */
     @Column(name = "status", length = 20)
     public String status;
 
-    /**
-     * itemCount
-     */
     @Column(name = "item_count")
     public Integer itemCount;
 
-    /**
-     * exceptionCount
-     */
     @Column(name = "exception_count")
     public Integer exceptionCount;
 
-    /**
-     * plannedOrderCount
-     */
     @Column(name = "planned_order_count")
     public Integer plannedOrderCount;
 
-    /**
-     * horizonEndDate
-     */
     @Column(name = "horizon_end_date")
     public LocalDate horizonEndDate;
 
-    /**
-     * runBy
-     */
     @Column(name = "run_by", length = 120)
     public String runBy;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

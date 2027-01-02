@@ -110,6 +110,8 @@ public class MainWindow {
         TextField search = new TextField();
         search.setId("module-search");
         search.setPromptText("Find a page");
+        search.setAccessibleText("Find a page");
+        nav.setAccessibleText("Workspace modules");
         search.setPrefColumnCount(18);
         // Filtering rebuilds an in-memory tree, so typing never hits the API.
         search.textProperty().addListener((observable, oldValue, newValue) -> {

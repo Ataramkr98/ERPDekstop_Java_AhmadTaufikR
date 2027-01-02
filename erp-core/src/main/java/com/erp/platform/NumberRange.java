@@ -22,33 +22,18 @@ public class NumberRange extends BaseEntity {
     @Column(name = "document_type", length = 60, nullable = false)
     public String documentType;
 
-    /**
-     * prefix
-     */
     @Column(name = "prefix", length = 20)
     public String prefix;
 
-    /**
-     * suffix
-     */
     @Column(name = "suffix", length = 20)
     public String suffix;
 
-    /**
-     * nextValue
-     */
     @Column(name = "next_value", nullable = false)
     public Long nextValue;
 
-    /**
-     * minValue
-     */
     @Column(name = "min_value")
     public Long minValue;
 
-    /**
-     * maxValue
-     */
     @Column(name = "max_value")
     public Long maxValue;
 
@@ -58,9 +43,6 @@ public class NumberRange extends BaseEntity {
     @Column(name = "pad_width")
     public Integer padWidth;
 
-    /**
-     * resetRule
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "reset_rule", length = 40)
     public NumberRangeReset resetRule;

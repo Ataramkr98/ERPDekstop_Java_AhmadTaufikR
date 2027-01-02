@@ -14,21 +14,12 @@ import jakarta.persistence.Table;
 @Table(name = "bi_dashboard")
 public class BiDashboard extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 40, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 
@@ -38,15 +29,9 @@ public class BiDashboard extends BaseEntity {
     @Column(name = "role_code", length = 40)
     public String roleCode;
 
-    /**
-     * defaultDashboard
-     */
     @Column(name = "default_dashboard")
     public Boolean defaultDashboard;
 
-    /**
-     * sortOrder
-     */
     @Column(name = "sort_order")
     public Integer sortOrder;
 

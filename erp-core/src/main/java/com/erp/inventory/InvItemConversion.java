@@ -15,15 +15,9 @@ import jakarta.persistence.Table;
 @Table(name = "inv_item_conversion")
 public class InvItemConversion extends BaseEntity {
 
-    /**
-     * itemId
-     */
     @Column(name = "item_id", nullable = false)
     public Long itemId;
 
-    /**
-     * uom
-     */
     @Column(name = "uom", length = 20, nullable = false)
     public String uom;
 
@@ -33,15 +27,9 @@ public class InvItemConversion extends BaseEntity {
     @Column(name = "factor", precision = 9, scale = 6)
     public BigDecimal factor;
 
-    /**
-     * isBase
-     */
     @Column(name = "is_base")
     public Boolean isBase;
 
-    /**
-     * barcode
-     */
     @Column(name = "barcode", length = 60)
     public String barcode;
 

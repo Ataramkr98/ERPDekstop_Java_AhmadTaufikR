@@ -26,15 +26,9 @@ public class JournalEntry extends BaseEntity {
     @Column(name = "entry_number", length = 40)
     public String entryNumber;
 
-    /**
-     * postingDate
-     */
     @Column(name = "posting_date", nullable = false)
     public LocalDate postingDate;
 
-    /**
-     * documentDate
-     */
     @Column(name = "document_date")
     public LocalDate documentDate;
 
@@ -56,15 +50,9 @@ public class JournalEntry extends BaseEntity {
     @Column(name = "source_document_id")
     public Long sourceDocumentId;
 
-    /**
-     * reference
-     */
     @Column(name = "reference", length = 120)
     public String reference;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 
@@ -74,22 +62,13 @@ public class JournalEntry extends BaseEntity {
     @Column(name = "currency", length = 3)
     public String currency;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public JournalStatus status;
 
-    /**
-     * totalDebit
-     */
     @Column(name = "total_debit", precision = 19, scale = 4)
     public BigDecimal totalDebit;
 
-    /**
-     * totalCredit
-     */
     @Column(name = "total_credit", precision = 19, scale = 4)
     public BigDecimal totalCredit;
 
@@ -99,15 +78,9 @@ public class JournalEntry extends BaseEntity {
     @Column(name = "reversed_by_entry_id")
     public Long reversedByEntryId;
 
-    /**
-     * postedAt
-     */
     @Column(name = "posted_at")
     public Instant postedAt;
 
-    /**
-     * postedBy
-     */
     @Column(name = "posted_by", length = 120)
     public String postedBy;
 

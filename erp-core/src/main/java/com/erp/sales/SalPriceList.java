@@ -16,39 +16,21 @@ import jakarta.persistence.Table;
 @Table(name = "sal_price_list")
 public class SalPriceList extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 30, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 120, nullable = false)
     public String name;
 
-    /**
-     * currency
-     */
     @Column(name = "currency", length = 3)
     public String currency;
 
-    /**
-     * validFrom
-     */
     @Column(name = "valid_from")
     public LocalDate validFrom;
 
-    /**
-     * validTo
-     */
     @Column(name = "valid_to")
     public LocalDate validTo;
 
-    /**
-     * defaultList
-     */
     @Column(name = "default_list")
     public Boolean defaultList;
 

@@ -16,45 +16,24 @@ import jakarta.persistence.Table;
 @Table(name = "hr_leave_type")
 public class HrLeaveType extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 30, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 120, nullable = false)
     public String name;
 
-    /**
-     * daysPerYear
-     */
     @Column(name = "days_per_year", precision = 9, scale = 6)
     public BigDecimal daysPerYear;
 
-    /**
-     * paid
-     */
     @Column(name = "paid")
     public Boolean paid;
 
-    /**
-     * carryForward
-     */
     @Column(name = "carry_forward")
     public Boolean carryForward;
 
-    /**
-     * maxCarryForward
-     */
     @Column(name = "max_carry_forward", precision = 9, scale = 6)
     public BigDecimal maxCarryForward;
 
-    /**
-     * requiresApproval
-     */
     @Column(name = "requires_approval")
     public Boolean requiresApproval;
 

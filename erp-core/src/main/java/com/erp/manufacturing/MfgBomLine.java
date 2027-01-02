@@ -15,45 +15,24 @@ import jakarta.persistence.Table;
 @Table(name = "mfg_bom_line")
 public class MfgBomLine extends BaseEntity {
 
-    /**
-     * bomId
-     */
     @Column(name = "bom_id", nullable = false)
     public Long bomId;
 
-    /**
-     * lineNo
-     */
     @Column(name = "line_no", nullable = false)
     public Integer lineNo;
 
-    /**
-     * componentItemId
-     */
     @Column(name = "component_item_id", nullable = false)
     public Long componentItemId;
 
-    /**
-     * quantity
-     */
     @Column(name = "quantity", precision = 9, scale = 6)
     public BigDecimal quantity;
 
-    /**
-     * uom
-     */
     @Column(name = "uom", length = 20)
     public String uom;
 
-    /**
-     * scrapPercent
-     */
     @Column(name = "scrap_percent", precision = 9, scale = 6)
     public BigDecimal scrapPercent;
 
-    /**
-     * isPhantom
-     */
     @Column(name = "is_phantom")
     public Boolean isPhantom;
 
@@ -69,21 +48,12 @@ public class MfgBomLine extends BaseEntity {
     @Column(name = "alternate_group_id")
     public Long alternateGroupId;
 
-    /**
-     * warehouseId
-     */
     @Column(name = "warehouse_id")
     public Long warehouseId;
 
-    /**
-     * level
-     */
     @Column(name = "level")
     public Integer level;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

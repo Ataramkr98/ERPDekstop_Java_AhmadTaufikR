@@ -19,27 +19,15 @@ import jakarta.persistence.Table;
 @Table(name = "fin_exchange_rate")
 public class FinExchangeRate extends BaseEntity {
 
-    /**
-     * fromCurrency
-     */
     @Column(name = "from_currency", length = 3, nullable = false)
     public String fromCurrency;
 
-    /**
-     * toCurrency
-     */
     @Column(name = "to_currency", length = 3, nullable = false)
     public String toCurrency;
 
-    /**
-     * rateDate
-     */
     @Column(name = "rate_date", nullable = false)
     public LocalDate rateDate;
 
-    /**
-     * rateType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "rate_type", length = 40)
     public RateType rateType;

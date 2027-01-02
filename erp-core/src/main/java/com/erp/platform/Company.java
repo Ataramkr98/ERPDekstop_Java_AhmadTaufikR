@@ -74,51 +74,27 @@ public class Company extends BaseEntity {
     @Column(name = "timezone", length = 64)
     public String timezone;
 
-    /**
-     * addressLine1
-     */
     @Column(name = "address_line1", length = 200)
     public String addressLine1;
 
-    /**
-     * addressLine2
-     */
     @Column(name = "address_line2", length = 200)
     public String addressLine2;
 
-    /**
-     * city
-     */
     @Column(name = "city", length = 100)
     public String city;
 
-    /**
-     * state
-     */
     @Column(name = "state", length = 100)
     public String state;
 
-    /**
-     * postalCode
-     */
     @Column(name = "postal_code", length = 20)
     public String postalCode;
 
-    /**
-     * phone
-     */
     @Column(name = "phone", length = 40)
     public String phone;
 
-    /**
-     * email
-     */
     @Column(name = "email", length = 120)
     public String email;
 
-    /**
-     * website
-     */
     @Column(name = "website", length = 200)
     public String website;
 
@@ -140,9 +116,6 @@ public class Company extends BaseEntity {
     @Column(name = "chart_of_accounts_id")
     public Long chartOfAccountsId;
 
-    /**
-     * enabled
-     */
     @Column(name = "enabled")
     public Boolean enabled;
 

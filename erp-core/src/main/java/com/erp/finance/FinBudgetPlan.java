@@ -18,33 +18,18 @@ import jakarta.persistence.Table;
 @Table(name = "fin_budget_plan")
 public class FinBudgetPlan extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 40, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200)
     public String name;
 
-    /**
-     * fiscalYear
-     */
     @Column(name = "fiscal_year", nullable = false)
     public Integer fiscalYear;
 
-    /**
-     * costCenterId
-     */
     @Column(name = "cost_center_id")
     public Long costCenterId;
 
-    /**
-     * accountId
-     */
     @Column(name = "account_id")
     public Long accountId;
 
@@ -54,9 +39,6 @@ public class FinBudgetPlan extends BaseEntity {
     @Column(name = "period_no")
     public Integer periodNo;
 
-    /**
-     * budgetAmount
-     */
     @Column(name = "budget_amount", precision = 19, scale = 4)
     public BigDecimal budgetAmount;
 
@@ -72,9 +54,6 @@ public class FinBudgetPlan extends BaseEntity {
     @Column(name = "committed_amount", precision = 19, scale = 4)
     public BigDecimal committedAmount;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public BudgetStatus status;

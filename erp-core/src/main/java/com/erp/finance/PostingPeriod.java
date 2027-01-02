@@ -19,9 +19,6 @@ import jakarta.persistence.Table;
 @Table(name = "posting_period")
 public class PostingPeriod extends BaseEntity {
 
-    /**
-     * fiscalYear
-     */
     @Column(name = "fiscal_year", nullable = false)
     public Integer fiscalYear;
 
@@ -31,40 +28,22 @@ public class PostingPeriod extends BaseEntity {
     @Column(name = "period_no", nullable = false)
     public Integer periodNo;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 60)
     public String name;
 
-    /**
-     * startDate
-     */
     @Column(name = "start_date", nullable = false)
     public LocalDate startDate;
 
-    /**
-     * endDate
-     */
     @Column(name = "end_date", nullable = false)
     public LocalDate endDate;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public PeriodStatus status;
 
-    /**
-     * closedAt
-     */
     @Column(name = "closed_at")
     public Instant closedAt;
 
-    /**
-     * closedBy
-     */
     @Column(name = "closed_by", length = 120)
     public String closedBy;
 

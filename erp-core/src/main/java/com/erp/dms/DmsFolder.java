@@ -14,15 +14,9 @@ import jakarta.persistence.Table;
 @Table(name = "dms_folder")
 public class DmsFolder extends BaseEntity {
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * parentId
-     */
     @Column(name = "parent_id")
     public Long parentId;
 
@@ -32,15 +26,9 @@ public class DmsFolder extends BaseEntity {
     @Column(name = "entity_type", length = 120)
     public String entityType;
 
-    /**
-     * entityId
-     */
     @Column(name = "entity_id")
     public Long entityId;
 
-    /**
-     * projectId
-     */
     @Column(name = "project_id")
     public Long projectId;
 
@@ -50,9 +38,6 @@ public class DmsFolder extends BaseEntity {
     @Column(name = "access_level", length = 20)
     public String accessLevel;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 

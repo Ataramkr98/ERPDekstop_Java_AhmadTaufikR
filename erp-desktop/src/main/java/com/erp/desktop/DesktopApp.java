@@ -215,7 +215,7 @@ public class DesktopApp extends Application {
     private void buildSignIn() {
         usernameField = new TextField();
         usernameField.setId("username");
-        usernameField.setPromptText("admin");
+        usernameField.setPromptText("Enter your username");
         passwordField = new PasswordField();
         passwordField.setId("password");
         usernameField.setOnAction(event -> passwordField.requestFocus());
@@ -249,8 +249,8 @@ public class DesktopApp extends Application {
         progress.setVisible(false);
 
         VBox form = Ui.column(
-                Ui.label("Username", "field-label"), usernameField,
-                Ui.label("Password", "field-label"), passwordField,
+                Ui.fieldLabel("Username", usernameField), usernameField,
+                Ui.fieldLabel("Password", passwordField), passwordField,
                 signInButton,
                 divider(),
                 demoButton,

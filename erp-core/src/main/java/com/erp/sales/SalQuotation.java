@@ -19,76 +19,40 @@ import jakarta.persistence.Table;
 @Table(name = "sal_quotation")
 public class SalQuotation extends BaseEntity {
 
-    /**
-     * quoteNumber
-     */
     @Column(name = "quote_number", length = 40, nullable = false)
     public String quoteNumber;
 
-    /**
-     * customerId
-     */
     @Column(name = "customer_id", nullable = false)
     public Long customerId;
 
-    /**
-     * quoteDate
-     */
     @Column(name = "quote_date", nullable = false)
     public LocalDate quoteDate;
 
-    /**
-     * validUntil
-     */
     @Column(name = "valid_until")
     public LocalDate validUntil;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public QuotationStatus status;
 
-    /**
-     * revision
-     */
     @Column(name = "revision")
     public Integer revision;
 
-    /**
-     * currency
-     */
     @Column(name = "currency", length = 3)
     public String currency;
 
-    /**
-     * subtotal
-     */
     @Column(name = "subtotal", precision = 19, scale = 4)
     public BigDecimal subtotal;
 
-    /**
-     * discountAmount
-     */
     @Column(name = "discount_amount", precision = 19, scale = 4)
     public BigDecimal discountAmount;
 
-    /**
-     * taxAmount
-     */
     @Column(name = "tax_amount", precision = 19, scale = 4)
     public BigDecimal taxAmount;
 
-    /**
-     * totalAmount
-     */
     @Column(name = "total_amount", precision = 19, scale = 4)
     public BigDecimal totalAmount;
 
-    /**
-     * salespersonId
-     */
     @Column(name = "salesperson_id")
     public Long salespersonId;
 
@@ -98,21 +62,12 @@ public class SalQuotation extends BaseEntity {
     @Column(name = "opportunity_id")
     public Long opportunityId;
 
-    /**
-     * convertedOrderId
-     */
     @Column(name = "converted_order_id")
     public Long convertedOrderId;
 
-    /**
-     * termsAndConditions
-     */
     @Column(name = "terms_and_conditions")
     public String termsAndConditions;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

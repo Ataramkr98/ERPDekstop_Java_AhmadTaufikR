@@ -19,9 +19,6 @@ import jakarta.persistence.Table;
 @Table(name = "pur_invoice")
 public class PurInvoice extends BaseEntity {
 
-    /**
-     * invoiceNumber
-     */
     @Column(name = "invoice_number", length = 80, nullable = false)
     public String invoiceNumber;
 
@@ -31,95 +28,50 @@ public class PurInvoice extends BaseEntity {
     @Column(name = "vendor_invoice_number", length = 80)
     public String vendorInvoiceNumber;
 
-    /**
-     * vendorId
-     */
     @Column(name = "vendor_id", nullable = false)
     public Long vendorId;
 
-    /**
-     * orderId
-     */
     @Column(name = "order_id")
     public Long orderId;
 
-    /**
-     * receiptId
-     */
     @Column(name = "receipt_id")
     public Long receiptId;
 
-    /**
-     * invoiceDate
-     */
     @Column(name = "invoice_date", nullable = false)
     public LocalDate invoiceDate;
 
-    /**
-     * dueDate
-     */
     @Column(name = "due_date")
     public LocalDate dueDate;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public VendorInvoiceStatus status = VendorInvoiceStatus.DRAFT;
 
-    /**
-     * matchStatus
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "match_status", length = 40)
     public MatchStatus matchStatus;
 
-    /**
-     * currency
-     */
     @Column(name = "currency", length = 3)
     public String currency;
 
-    /**
-     * exchangeRate
-     */
     @Column(name = "exchange_rate", precision = 9, scale = 6)
     public BigDecimal exchangeRate;
 
-    /**
-     * subtotal
-     */
     @Column(name = "subtotal", precision = 19, scale = 4)
     public BigDecimal subtotal;
 
-    /**
-     * taxAmount
-     */
     @Column(name = "tax_amount", precision = 19, scale = 4)
     public BigDecimal taxAmount;
 
-    /**
-     * totalAmount
-     */
     @Column(name = "total_amount", precision = 19, scale = 4)
     public BigDecimal totalAmount;
 
-    /**
-     * paidAmount
-     */
     @Column(name = "paid_amount", precision = 19, scale = 4)
     public BigDecimal paidAmount;
 
-    /**
-     * balanceAmount
-     */
     @Column(name = "balance_amount", precision = 19, scale = 4)
     public BigDecimal balanceAmount;
 
-    /**
-     * journalEntryId
-     */
     @Column(name = "journal_entry_id")
     public Long journalEntryId;
 
@@ -135,9 +87,6 @@ public class PurInvoice extends BaseEntity {
     @Column(name = "hold_reason")
     public String holdReason;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

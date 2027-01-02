@@ -13,33 +13,18 @@ import jakarta.persistence.Table;
 @Table(name = "log_carrier")
 public class LogCarrier extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 30, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * contactPerson
-     */
     @Column(name = "contact_person", length = 160)
     public String contactPerson;
 
-    /**
-     * email
-     */
     @Column(name = "email", length = 160)
     public String email;
 
-    /**
-     * phone
-     */
     @Column(name = "phone", length = 40)
     public String phone;
 

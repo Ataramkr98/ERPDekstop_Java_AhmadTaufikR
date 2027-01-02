@@ -16,27 +16,15 @@ import jakarta.persistence.Table;
 @Table(name = "svc_survey")
 public class SvcSurvey extends BaseEntity {
 
-    /**
-     * ticketId
-     */
     @Column(name = "ticket_id", nullable = false)
     public Long ticketId;
 
-    /**
-     * customerId
-     */
     @Column(name = "customer_id")
     public Long customerId;
 
-    /**
-     * sentDate
-     */
     @Column(name = "sent_date")
     public LocalDate sentDate;
 
-    /**
-     * responseDate
-     */
     @Column(name = "response_date")
     public LocalDate responseDate;
 
@@ -52,9 +40,6 @@ public class SvcSurvey extends BaseEntity {
     @Column(name = "sentiment", length = 20)
     public String sentiment;
 
-    /**
-     * comment
-     */
     @Column(name = "comment")
     public String comment;
 

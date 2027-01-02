@@ -24,15 +24,9 @@ public class AppUser extends BaseEntity {
     @Column(name = "username", length = 80, nullable = false)
     public String username;
 
-    /**
-     * fullName
-     */
     @Column(name = "full_name", length = 200)
     public String fullName;
 
-    /**
-     * email
-     */
     @Column(name = "email", length = 160)
     public String email;
 
@@ -65,9 +59,6 @@ public class AppUser extends BaseEntity {
     @Column(name = "employee_id")
     public Long employeeId;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public UserStatus status;
@@ -84,15 +75,9 @@ public class AppUser extends BaseEntity {
     @Column(name = "locked_until")
     public Instant lockedUntil;
 
-    /**
-     * lastLoginAt
-     */
     @Column(name = "last_login_at")
     public Instant lastLoginAt;
 
-    /**
-     * mustChangePassword
-     */
     @Column(name = "must_change_password")
     public Boolean mustChangePassword;
 

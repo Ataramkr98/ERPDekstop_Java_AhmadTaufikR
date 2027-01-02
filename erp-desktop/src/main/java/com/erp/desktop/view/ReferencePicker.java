@@ -31,6 +31,8 @@ public final class ReferencePicker extends Dialog<JsonNode> {
         setTitle("Choose " + field.referenceLabel); setHeaderText(field.label);
         setResizable(true); Ui.theme(getDialogPane());
         search.setPromptText("Search " + field.referenceLabel.toLowerCase());
+        search.setAccessibleText(search.getPromptText());
+        table.setAccessibleText(field.referenceLabel);
         search.setOnAction(e -> load(0));
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         TableColumn<JsonNode,String> id = new TableColumn<>("ID");
@@ -38,13 +40,19 @@ public final class ReferencePicker extends Dialog<JsonNode> {
         TableColumn<JsonNode,String> description = new TableColumn<>("Record");
         description.setCellValueFactory(v -> new SimpleStringProperty(describe(v.getValue())));
         table.getColumns().add(id); table.getColumns().add(description); table.setPrefHeight(320);
-        table.setPlaceholder(Ui.emptyState("No matching records", "Try another search, or create the related record in its module."));
         getDialogPane().getButtonTypes().addAll(choose, ButtonType.CANCEL);
         getDialogPane().lookupButton(choose).getStyleClass().add("primary");
         getDialogPane().lookupButton(choose).disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
-        table.setOnMouseClicked(e -> {
-            if (e.getClickCount() == 2 && table.getSelectionModel().getSelectedItem() != null) {
-                setResult(table.getSelectionModel().getSelectedItem()); close();
+        table.setRowFactory(view -> {
+            TableRow<JsonNode> row = new TableRow<>();
+            row.setOnMouseClicked(e -> {
+                if (e.getClickCount() == 2 && !row.isEmpty()) { setResult(row.getItem()); close(); }
+            });
+            return row;
+        });
+        table.setOnKeyPressed(e -> {
+            if (e.getCode() == javafx.scene.input.KeyCode.ENTER && table.getSelectionModel().getSelectedItem() != null) {
+                e.consume(); setResult(table.getSelectionModel().getSelectedItem()); close();
             }
         });
         VBox body = new VBox(8, new HBox(8, search, Ui.button("Search", () -> load(0))), table,
@@ -56,17 +64,30 @@ public final class ReferencePicker extends Dialog<JsonNode> {
     }
 
     private void load(int target) {
+        load(target, search.getText());
+    }
+
+    private void load(int target, String term) {
         if (disposed || target < 0) return;
         if (request != null) request.cancel();
-        String term = search.getText();
+        table.getSelectionModel().clearSelection();
+        table.getItems().clear();
+        table.setPlaceholder(Ui.emptyState("Loading records…", ""));
         previous.setDisable(true); next.setDisable(true); status.setText("Loading records…");
         request = Ui.async(() -> api.list(field.referencePath, term, target, 20, "id", false), result -> {
             if (disposed) return;
             page = result.path("page").asInt(); pages = Math.max(1, result.path("pages").asInt());
-            table.getItems().clear(); result.path("items").forEach(table.getItems()::add);
+            table.setPlaceholder(Ui.emptyState("No matching records", "Try another search, or create the related record in its module."));
+            result.path("items").forEach(table.getItems()::add);
             previous.setDisable(page == 0); next.setDisable(page + 1 >= pages);
             status.setText(result.path("total").asInt() + " matching records · page " + (page + 1) + " of " + pages);
-        }, failure -> { if (!disposed) status.setText(Ui.message(failure)); });
+        }, failure -> {
+            if (disposed) return;
+            status.setText("Could not load records.");
+            table.setPlaceholder(Ui.errorState(Ui.message(failure), () -> {
+                search.setText(term); load(target, term);
+            }));
+        });
     }
 
     public static String describe(JsonNode row) {

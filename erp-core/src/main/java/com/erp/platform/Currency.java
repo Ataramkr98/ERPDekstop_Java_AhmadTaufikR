@@ -19,15 +19,9 @@ public class Currency extends BaseEntity {
     @Column(name = "code", length = 3, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 80, nullable = false)
     public String name;
 
-    /**
-     * symbol
-     */
     @Column(name = "symbol", length = 12)
     public String symbol;
 
@@ -37,9 +31,6 @@ public class Currency extends BaseEntity {
     @Column(name = "minor_units")
     public Integer minorUnits;
 
-    /**
-     * enabled
-     */
     @Column(name = "enabled")
     public Boolean enabled;
 

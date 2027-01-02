@@ -17,51 +17,27 @@ import jakarta.persistence.Table;
 @Table(name = "mfg_material_issue")
 public class MfgMaterialIssue extends BaseEntity {
 
-    /**
-     * workOrderId
-     */
     @Column(name = "work_order_id", nullable = false)
     public Long workOrderId;
 
-    /**
-     * itemId
-     */
     @Column(name = "item_id", nullable = false)
     public Long itemId;
 
-    /**
-     * quantity
-     */
     @Column(name = "quantity", precision = 9, scale = 6)
     public BigDecimal quantity;
 
-    /**
-     * uom
-     */
     @Column(name = "uom", length = 20)
     public String uom;
 
-    /**
-     * unitCost
-     */
     @Column(name = "unit_cost", precision = 19, scale = 4)
     public BigDecimal unitCost;
 
-    /**
-     * totalCost
-     */
     @Column(name = "total_cost", precision = 19, scale = 4)
     public BigDecimal totalCost;
 
-    /**
-     * warehouseId
-     */
     @Column(name = "warehouse_id")
     public Long warehouseId;
 
-    /**
-     * locationId
-     */
     @Column(name = "location_id")
     public Long locationId;
 
@@ -71,15 +47,9 @@ public class MfgMaterialIssue extends BaseEntity {
     @Column(name = "movement_id")
     public Long movementId;
 
-    /**
-     * backflushed
-     */
     @Column(name = "backflushed")
     public Boolean backflushed;
 
-    /**
-     * issueDate
-     */
     @Column(name = "issue_date")
     public LocalDate issueDate;
 

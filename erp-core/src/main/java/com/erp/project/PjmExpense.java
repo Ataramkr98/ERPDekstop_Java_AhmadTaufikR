@@ -18,27 +18,15 @@ import jakarta.persistence.Table;
 @Table(name = "pjm_expense")
 public class PjmExpense extends BaseEntity {
 
-    /**
-     * projectId
-     */
     @Column(name = "project_id", nullable = false)
     public Long projectId;
 
-    /**
-     * taskId
-     */
     @Column(name = "task_id")
     public Long taskId;
 
-    /**
-     * employeeId
-     */
     @Column(name = "employee_id")
     public Long employeeId;
 
-    /**
-     * expenseDate
-     */
     @Column(name = "expense_date", nullable = false)
     public LocalDate expenseDate;
 
@@ -48,39 +36,21 @@ public class PjmExpense extends BaseEntity {
     @Column(name = "category", length = 40)
     public String category;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 
-    /**
-     * amount
-     */
     @Column(name = "amount", precision = 19, scale = 4)
     public BigDecimal amount;
 
-    /**
-     * markupPercent
-     */
     @Column(name = "markup_percent", precision = 19, scale = 4)
     public BigDecimal markupPercent;
 
-    /**
-     * billableAmount
-     */
     @Column(name = "billable_amount", precision = 19, scale = 4)
     public BigDecimal billableAmount;
 
-    /**
-     * billable
-     */
     @Column(name = "billable")
     public Boolean billable;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public ExpenseStatus status;
@@ -91,9 +61,6 @@ public class PjmExpense extends BaseEntity {
     @Column(name = "invoice_id")
     public Long invoiceId;
 
-    /**
-     * receiptReference
-     */
     @Column(name = "receipt_reference", length = 120)
     public String receiptReference;
 

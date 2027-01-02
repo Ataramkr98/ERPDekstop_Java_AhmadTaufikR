@@ -73,6 +73,7 @@ public class RecordDialog extends Dialog<JsonNode> {
                         input.setTooltip(new Tooltip(ReferencePicker.describe(record)));
                     });
                 });
+                choose.setAccessibleText("Choose " + field.label.replaceFirst(" [iI]d$", ""));
                 readers.put(field.name, input::getText);
                 HBox reference = new HBox(8, input, choose); HBox.setHgrow(input, Priority.ALWAYS);
                 inputs.put(field.name, input); control = new VBox(4, reference, chosen);

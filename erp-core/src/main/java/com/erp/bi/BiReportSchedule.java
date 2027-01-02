@@ -17,40 +17,22 @@ import jakarta.persistence.Table;
 @Table(name = "bi_report_schedule")
 public class BiReportSchedule extends BaseEntity {
 
-    /**
-     * reportId
-     */
     @Column(name = "report_id", nullable = false)
     public Long reportId;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200)
     public String name;
 
-    /**
-     * frequency
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "frequency", length = 40)
     public ScheduleFrequency frequency;
 
-    /**
-     * dayOfMonth
-     */
     @Column(name = "day_of_month")
     public Integer dayOfMonth;
 
-    /**
-     * dayOfWeek
-     */
     @Column(name = "day_of_week")
     public Integer dayOfWeek;
 
-    /**
-     * timeOfDay
-     */
     @Column(name = "time_of_day", length = 5)
     public String timeOfDay;
 
@@ -60,28 +42,16 @@ public class BiReportSchedule extends BaseEntity {
     @Column(name = "recipient_list", length = 1000)
     public String recipientList;
 
-    /**
-     * format
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "format", length = 40)
     public ReportFormat format;
 
-    /**
-     * lastRunAt
-     */
     @Column(name = "last_run_at")
     public Instant lastRunAt;
 
-    /**
-     * nextRunAt
-     */
     @Column(name = "next_run_at")
     public Instant nextRunAt;
 
-    /**
-     * lastRunStatus
-     */
     @Column(name = "last_run_status", length = 20)
     public String lastRunStatus;
 

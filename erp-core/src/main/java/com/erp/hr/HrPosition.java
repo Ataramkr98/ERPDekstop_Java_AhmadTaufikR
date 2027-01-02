@@ -14,39 +14,21 @@ import jakarta.persistence.Table;
 @Table(name = "hr_position")
 public class HrPosition extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 30, nullable = false)
     public String code;
 
-    /**
-     * title
-     */
     @Column(name = "title", length = 200, nullable = false)
     public String title;
 
-    /**
-     * departmentId
-     */
     @Column(name = "department_id")
     public Long departmentId;
 
-    /**
-     * reportsToPositionId
-     */
     @Column(name = "reports_to_position_id")
     public Long reportsToPositionId;
 
-    /**
-     * grade
-     */
     @Column(name = "grade", length = 20)
     public String grade;
 
-    /**
-     * headcount
-     */
     @Column(name = "headcount")
     public Integer headcount;
 

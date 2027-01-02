@@ -53,9 +53,9 @@ public final class PasswordDialog {
         replacement.setOnAction(event -> confirm.requestFocus());
 
         VBox body = new VBox(10,
-                Ui.label("Current password", "field-label"), current,
-                Ui.label("New password", "field-label"), replacement,
-                Ui.label("Confirm new password", "field-label"), confirm,
+                Ui.fieldLabel("Current password", current), current,
+                Ui.fieldLabel("New password", replacement), replacement,
+                Ui.fieldLabel("Confirm new password", confirm), confirm,
                 error);
         body.setPadding(Ui.padAll(8));
         dialog.getDialogPane().setContent(body);

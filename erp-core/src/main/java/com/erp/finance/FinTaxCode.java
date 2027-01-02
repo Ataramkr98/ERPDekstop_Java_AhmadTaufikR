@@ -19,21 +19,12 @@ import jakarta.persistence.Table;
 @Table(name = "fin_tax_code")
 public class FinTaxCode extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 30, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 120, nullable = false)
     public String name;
 
-    /**
-     * taxType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "tax_type", length = 40)
     public TaxType taxType;
@@ -44,9 +35,6 @@ public class FinTaxCode extends BaseEntity {
     @Column(name = "rate", precision = 9, scale = 6)
     public BigDecimal rate;
 
-    /**
-     * jurisdiction
-     */
     @Column(name = "jurisdiction", length = 60)
     public String jurisdiction;
 
@@ -68,15 +56,9 @@ public class FinTaxCode extends BaseEntity {
     @Column(name = "recoverable")
     public Boolean recoverable;
 
-    /**
-     * effectiveFrom
-     */
     @Column(name = "effective_from")
     public LocalDate effectiveFrom;
 
-    /**
-     * effectiveTo
-     */
     @Column(name = "effective_to")
     public LocalDate effectiveTo;
 

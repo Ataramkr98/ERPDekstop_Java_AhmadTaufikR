@@ -15,34 +15,19 @@ import jakarta.persistence.Table;
 @Table(name = "bi_tile")
 public class BiTile extends BaseEntity {
 
-    /**
-     * dashboardId
-     */
     @Column(name = "dashboard_id", nullable = false)
     public Long dashboardId;
 
-    /**
-     * kpiId
-     */
     @Column(name = "kpi_id")
     public Long kpiId;
 
-    /**
-     * title
-     */
     @Column(name = "title", length = 200, nullable = false)
     public String title;
 
-    /**
-     * tileType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "tile_type", length = 40)
     public TileType tileType;
 
-    /**
-     * chartType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "chart_type", length = 40)
     public ChartType chartType;
@@ -53,39 +38,21 @@ public class BiTile extends BaseEntity {
     @Column(name = "drilldown_path", length = 300)
     public String drilldownPath;
 
-    /**
-     * filterExpression
-     */
     @Column(name = "filter_expression", length = 500)
     public String filterExpression;
 
-    /**
-     * colIndex
-     */
     @Column(name = "col_index")
     public Integer colIndex;
 
-    /**
-     * rowIndex
-     */
     @Column(name = "row_index")
     public Integer rowIndex;
 
-    /**
-     * colSpan
-     */
     @Column(name = "col_span")
     public Integer colSpan;
 
-    /**
-     * rowSpan
-     */
     @Column(name = "row_span")
     public Integer rowSpan;
 
-    /**
-     * colour
-     */
     @Column(name = "colour", length = 20)
     public String colour;
 

@@ -62,17 +62,16 @@ public final class Ui {
         return task;
     }
 
-    /** Turns any failure into something worth showing a user. */
     public static String message(Throwable error) {
-        if (error instanceof ApiCallException call && call.friendlyMessage != null) {
+        if (error instanceof ApiCallException call && call.friendlyMessage != null && !call.friendlyMessage.isBlank()) {
             return call.friendlyMessage;
         }
         if (error instanceof InterruptedException) {
             return "The request was interrupted.";
         }
-        String text = error == null ? "" : String.valueOf(error.getMessage());
+        String text = error == null ? null : error.getMessage();
         return text == null || text.isBlank()
-                ? "Something went wrong while talking to the server."
+                ? "The request failed. Check your connection and try again."
                 : text;
     }
 
@@ -89,8 +88,6 @@ public final class Ui {
             node.getStylesheets().add(STYLESHEET);
         }
     }
-
-    // Structure
 
     public static VBox column(Node... children) {
         VBox box = new VBox(8, children);
@@ -119,11 +116,15 @@ public final class Ui {
         return new Insets(value);
     }
 
-    // Typography
-
     public static Label label(String text, String styleClass) {
         Label label = new Label(text);
         label.getStyleClass().add(styleClass);
+        return label;
+    }
+
+    public static Label fieldLabel(String text, Node input) {
+        Label label = label(text, "field-label");
+        label.setLabelFor(input);
         return label;
     }
 
@@ -149,8 +150,6 @@ public final class Ui {
         label.getStyleClass().add(styleClass);
         return label;
     }
-
-    // Controls
 
     public static Button button(String text, Runnable action) {
         Button button = new Button(text);
@@ -182,8 +181,6 @@ public final class Ui {
         button.setSelected(selected);
         return button;
     }
-
-    // Feedback
 
     /** Shown when a table has no rows: says why it is empty and what to do next. */
     public static Node emptyState(String heading, String detail) {
@@ -228,8 +225,6 @@ public final class Ui {
         box.getStyleClass().add("panel");
         return box;
     }
-
-    // Threading
 
     /** Runs on the FX thread whether or not the caller is already there. */
     public static void onFxThread(Runnable action) {

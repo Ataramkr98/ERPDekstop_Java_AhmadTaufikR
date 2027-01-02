@@ -33,7 +33,8 @@ public final class HistoryDialog extends Dialog<Void> {
             table.getColumns().add(column);
         }
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN); table.setPrefHeight(240);
-        table.setPlaceholder(Ui.emptyState("No recorded activity", "Changes made through the application are recorded here."));
+        table.setAccessibleText("Activity history for " + entity + " #" + id);
+        snapshot.setAccessibleText("Selected change before and after");
         snapshot.setEditable(false); snapshot.setWrapText(true); snapshot.setPrefRowCount(7);
         table.getSelectionModel().selectedItemProperty().addListener((obs, old, row) -> snapshot.setText(row == null ? "" :
                 "Before\n" + row.path("beforeValue").asText("Not set") + "\n\nAfter\n" + row.path("afterValue").asText("Not set")));
@@ -45,12 +46,19 @@ public final class HistoryDialog extends Dialog<Void> {
     private void load(int target) {
         if (disposed || target < 0) return;
         previous.setDisable(true); next.setDisable(true); status.setText("Loading history…");
+        table.getItems().clear(); snapshot.clear();
+        table.setPlaceholder(Ui.emptyState("Loading history…", ""));
         task = Ui.async(() -> api.list("/api/platform/audit_logs", "", target, 50, "occurredAt", true, filters), result -> {
             if (disposed) return;
-            page = result.path("page").asInt(); table.getItems().clear(); result.path("items").forEach(table.getItems()::add);
+            table.setPlaceholder(Ui.emptyState("No recorded activity", "Changes made through the application are recorded here."));
+            page = result.path("page").asInt(); result.path("items").forEach(table.getItems()::add);
             table.getSelectionModel().selectFirst();
             previous.setDisable(page == 0); next.setDisable(page + 1 >= Math.max(1, result.path("pages").asInt()));
             status.setText(result.path("total").asInt() + " events · page " + (page + 1));
-        }, error -> { if (!disposed) status.setText(Ui.message(error)); });
+        }, error -> {
+            if (disposed) return;
+            status.setText("Could not load activity history.");
+            table.setPlaceholder(Ui.errorState(Ui.message(error), () -> load(target)));
+        });
     }
 }

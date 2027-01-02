@@ -14,33 +14,18 @@ import jakarta.persistence.Table;
 @Table(name = "bi_report")
 public class BiReport extends BaseEntity {
 
-    /**
-     * code
-     */
     @Column(name = "code", length = 40, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 
-    /**
-     * category
-     */
     @Column(name = "category", length = 60)
     public String category;
 
-    /**
-     * sourceEntity
-     */
     @Column(name = "source_entity", length = 120)
     public String sourceEntity;
 
@@ -50,21 +35,12 @@ public class BiReport extends BaseEntity {
     @Column(name = "columns", length = 1000)
     public String columns;
 
-    /**
-     * filterExpression
-     */
     @Column(name = "filter_expression", length = 1000)
     public String filterExpression;
 
-    /**
-     * sortExpression
-     */
     @Column(name = "sort_expression", length = 300)
     public String sortExpression;
 
-    /**
-     * groupBy
-     */
     @Column(name = "group_by", length = 300)
     public String groupBy;
 

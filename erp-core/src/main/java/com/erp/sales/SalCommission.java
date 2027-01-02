@@ -19,33 +19,18 @@ import jakarta.persistence.Table;
 @Table(name = "sal_commission")
 public class SalCommission extends BaseEntity {
 
-    /**
-     * salespersonId
-     */
     @Column(name = "salesperson_id", nullable = false)
     public Long salespersonId;
 
-    /**
-     * invoiceId
-     */
     @Column(name = "invoice_id")
     public Long invoiceId;
 
-    /**
-     * orderId
-     */
     @Column(name = "order_id")
     public Long orderId;
 
-    /**
-     * periodYear
-     */
     @Column(name = "period_year")
     public Integer periodYear;
 
-    /**
-     * periodMonth
-     */
     @Column(name = "period_month")
     public Integer periodMonth;
 
@@ -61,28 +46,16 @@ public class SalCommission extends BaseEntity {
     @Column(name = "rate", precision = 9, scale = 6)
     public BigDecimal rate;
 
-    /**
-     * commissionAmount
-     */
     @Column(name = "commission_amount", precision = 19, scale = 4)
     public BigDecimal commissionAmount;
 
-    /**
-     * status
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 40)
     public CommissionStatus status;
 
-    /**
-     * paidDate
-     */
     @Column(name = "paid_date")
     public LocalDate paidDate;
 
-    /**
-     * payoutRunId
-     */
     @Column(name = "payout_run_id")
     public Long payoutRunId;
 

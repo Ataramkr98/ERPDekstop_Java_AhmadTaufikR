@@ -14,45 +14,24 @@ import jakarta.persistence.Table;
 @Table(name = "crm_contact")
 public class CrmContact extends BaseEntity {
 
-    /**
-     * accountId
-     */
     @Column(name = "account_id")
     public Long accountId;
 
-    /**
-     * firstName
-     */
     @Column(name = "first_name", length = 120, nullable = false)
     public String firstName;
 
-    /**
-     * lastName
-     */
     @Column(name = "last_name", length = 120)
     public String lastName;
 
-    /**
-     * title
-     */
     @Column(name = "title", length = 80)
     public String title;
 
-    /**
-     * email
-     */
     @Column(name = "email", length = 160)
     public String email;
 
-    /**
-     * phone
-     */
     @Column(name = "phone", length = 40)
     public String phone;
 
-    /**
-     * mobile
-     */
     @Column(name = "mobile", length = 40)
     public String mobile;
 
@@ -68,27 +47,15 @@ public class CrmContact extends BaseEntity {
     @Column(name = "is_primary")
     public Boolean isPrimary;
 
-    /**
-     * doNotCall
-     */
     @Column(name = "do_not_call")
     public Boolean doNotCall;
 
-    /**
-     * emailOptOut
-     */
     @Column(name = "email_opt_out")
     public Boolean emailOptOut;
 
-    /**
-     * customerId
-     */
     @Column(name = "customer_id")
     public Long customerId;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

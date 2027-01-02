@@ -17,45 +17,24 @@ import jakarta.persistence.Table;
 @Table(name = "hr_attendance")
 public class HrAttendance extends BaseEntity {
 
-    /**
-     * employeeId
-     */
     @Column(name = "employee_id", nullable = false)
     public Long employeeId;
 
-    /**
-     * attendanceDate
-     */
     @Column(name = "attendance_date", nullable = false)
     public LocalDate attendanceDate;
 
-    /**
-     * checkIn
-     */
     @Column(name = "check_in")
     public Instant checkIn;
 
-    /**
-     * checkOut
-     */
     @Column(name = "check_out")
     public Instant checkOut;
 
-    /**
-     * shiftName
-     */
     @Column(name = "shift_name", length = 40)
     public String shiftName;
 
-    /**
-     * hoursWorked
-     */
     @Column(name = "hours_worked", precision = 9, scale = 6)
     public BigDecimal hoursWorked;
 
-    /**
-     * overtimeHours
-     */
     @Column(name = "overtime_hours", precision = 9, scale = 6)
     public BigDecimal overtimeHours;
 
@@ -65,9 +44,6 @@ public class HrAttendance extends BaseEntity {
     @Column(name = "status", length = 20)
     public String status;
 
-    /**
-     * notes
-     */
     @Column(name = "notes")
     public String notes;
 

@@ -14,15 +14,9 @@ import jakarta.persistence.Table;
 @Table(name = "user_role")
 public class UserRole extends BaseEntity {
 
-    /**
-     * userId
-     */
     @Column(name = "user_id", nullable = false)
     public Long userId;
 
-    /**
-     * roleCode
-     */
     @Column(name = "role_code", length = 40, nullable = false)
     public String roleCode;
 

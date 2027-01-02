@@ -22,15 +22,9 @@ public class FinAccount extends BaseEntity {
     @Column(name = "code", length = 40, nullable = false)
     public String code;
 
-    /**
-     * name
-     */
     @Column(name = "name", length = 200, nullable = false)
     public String name;
 
-    /**
-     * accountType
-     */
     @Enumerated(EnumType.STRING)
     @Column(name = "account_type", length = 40, nullable = false)
     public AccountType accountType;
@@ -77,9 +71,6 @@ public class FinAccount extends BaseEntity {
     @Column(name = "cash_flow_relevant")
     public Boolean cashFlowRelevant;
 
-    /**
-     * description
-     */
     @Column(name = "description")
     public String description;
 

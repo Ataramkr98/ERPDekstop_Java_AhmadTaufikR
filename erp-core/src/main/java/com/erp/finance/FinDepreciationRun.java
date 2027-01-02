@@ -17,51 +17,27 @@ import jakarta.persistence.Table;
 @Table(name = "fin_depreciation_run")
 public class FinDepreciationRun extends BaseEntity {
 
-    /**
-     * assetId
-     */
     @Column(name = "asset_id", nullable = false)
     public Long assetId;
 
-    /**
-     * periodYear
-     */
     @Column(name = "period_year", nullable = false)
     public Integer periodYear;
 
-    /**
-     * periodMonth
-     */
     @Column(name = "period_month", nullable = false)
     public Integer periodMonth;
 
-    /**
-     * amount
-     */
     @Column(name = "amount", precision = 19, scale = 4)
     public BigDecimal amount;
 
-    /**
-     * openingNetBookValue
-     */
     @Column(name = "opening_net_book_value", precision = 19, scale = 4)
     public BigDecimal openingNetBookValue;
 
-    /**
-     * closingNetBookValue
-     */
     @Column(name = "closing_net_book_value", precision = 19, scale = 4)
     public BigDecimal closingNetBookValue;
 
-    /**
-     * journalEntryId
-     */
     @Column(name = "journal_entry_id")
     public Long journalEntryId;
 
-    /**
-     * postedAt
-     */
     @Column(name = "posted_at")
     public Instant postedAt;
 

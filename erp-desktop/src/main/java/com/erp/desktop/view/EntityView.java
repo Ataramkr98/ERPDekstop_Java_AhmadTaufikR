@@ -64,9 +64,12 @@ public class EntityView implements ActiveScreen {
 
     private void build() {
         search.setId("entity-search"); search.setPromptText("Search " + entry.label().toLowerCase());
+        search.setAccessibleText(search.getPromptText());
+        table.setAccessibleText(entry.label());
         search.setMinWidth(200); search.setPrefWidth(240); search.setOnAction(e -> firstPage());
         search.disableProperty().bind(busy.or(unavailable));
         sortField.setId("sort-field"); sortField.setPrefWidth(160); sortField.setPromptText("Sort by");
+        sortField.setAccessibleText("Sort " + entry.label().toLowerCase() + " by");
         sortField.disableProperty().bind(busy.or(unavailable));
         sortField.setConverter(new StringConverter<>() {
             public String toString(String name) { return labelFor(name); }
@@ -152,6 +155,7 @@ public class EntityView implements ActiveScreen {
             ComboBox<String> combo = new ComboBox<>(); combo.getItems().add("");
             combo.getItems().addAll(field.kind == EntityMeta.Kind.BOOLEAN ? List.of("true", "false") : field.enumValues);
             combo.setValue(""); combo.setPrefWidth(184); combo.setId("filter-" + field.name);
+            combo.setAccessibleText("Filter by " + field.label);
             combo.setConverter(new StringConverter<>() {
                 public String toString(String value) { return value == null || value.isBlank() ? "All · " + field.label
                         : value.equals("true") ? "Yes · " + field.label : value.equals("false") ? "No · " + field.label : value.replace('_', ' '); }
